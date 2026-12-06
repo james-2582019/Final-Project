@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grade System - Personal Website</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-zinc-100 text-zinc-800 flex flex-col min-h-screen">
+
+  <header class="bg-zinc-50 border-b border-zinc-200 sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+      <a href="index.html" class="font-bold text-xl text-zinc-900">MyPortfolio</a>
+
+      <nav class="hidden md:flex items-center space-x-2">
+        <a href="index.html" class="nav-item px-3 py-2 rounded-md text-sm text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Home</a>
+        <a href="about.html" class="nav-item px-3 py-2 rounded-md text-sm text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 transition">About Me</a>
+        <a href="portfolio.html" class="nav-item px-3 py-2 rounded-md text-sm text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Portfolio</a>
+        <a href="grade.html" class="nav-item px-3 py-2 rounded-md text-sm text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Grade System</a>
+        <a href="registration.html" class="nav-item px-3 py-2 rounded-md text-sm text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Registration</a>
+      </nav>
+
+      <button id="menu-btn" type="button" class="md:hidden px-3 py-1.5 border border-zinc-300 rounded-md text-sm font-medium text-zinc-700 hover:bg-zinc-200">
+        Menu
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-zinc-50 border-t border-zinc-200 px-4 py-3 space-y-1">
+      <a href="index.html" class="nav-item block px-3 py-2 rounded-md text-sm text-zinc-700">Home</a>
+      <a href="about.html" class="nav-item block px-3 py-2 rounded-md text-sm text-zinc-700">About Me</a>
+      <a href="portfolio.html" class="nav-item block px-3 py-2 rounded-md text-sm text-zinc-700">Portfolio</a>
+      <a href="grade.html" class="nav-item block px-3 py-2 rounded-md text-sm text-zinc-700">Grade System</a>
+      <a href="registration.html" class="nav-item block px-3 py-2 rounded-md text-sm text-zinc-700">Registration</a>
+    </div>
+  </header>
+
+  <main class="flex-grow py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+      <div>
+        <h1 class="text-3xl font-bold text-zinc-900">Student Grade Sistem</h1>  
+        <p class="text-zinc-600 mt-1">Hitung nilai rata rata tugas dan ubah ke standar penilaian UNAI.</p>
+      </div>
+
+      <div id="alert-box" class="hidden p-4 rounded-lg border text-sm font-medium"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <section class="bg-zinc-50 p-6 rounded-xl border border-zinc-200 shadow-sm">
+          <h2 class="text-lg font-bold text-zinc-900 mb-4">Input Data Mahasiswa</h2>
+
+          <form id="grade-form" class="space-y-4">
+            <div>
+              <label for="student-name" class="block text-sm font-medium text-zinc-700 mb-1">Student Name</label>
+              <input type="text" id="student-name" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-600 focus:ring-2 focus:ring-zinc-300">
+            </div>
+
+            <div>
+              <label for="student-nim" class="block text-sm font-medium text-zinc-700 mb-1">Student ID (NIM)</label>
+              <input type="text" id="student-nim" class="w-full px-3.5 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-600 focus:ring-2 focus:ring-zinc-300">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="score-1" class="block text-sm font-medium text-zinc-700 mb-1">Assignment 1</label>
+                <input type="number" id="score-1" min="0" max="100" step="any" class="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-600 focus:ring-2 focus:ring-zinc-300">
+              </div>
+
+              <div>
+                <label for="score-2" class="block text-sm font-medium text-zinc-700 mb-1">Assignment 2</label>
+                <input type="number" id="score-2" min="0" max="100" step="any" class="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-600 focus:ring-2 focus:ring-zinc-300">
+              </div>
+
+              <div>
+                <label for="score-3" class="block text-sm font-medium text-zinc-700 mb-1">Assignment 3</label>
+                <input type="number" id="score-3" min="0" max="100" step="any" class="w-full px-3 py-2 bg-white border border-zinc-300 rounded-lg text-sm focus:outline-none focus:border-zinc-600 focus:ring-2 focus:ring-zinc-300">
+              </div>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="px-5 py-2.5 bg-zinc-800 text-zinc-50 text-sm font-semibold rounded-lg hover:bg-zinc-700 transition">
+                Calculate Grade
+              </button>
+              <button type="button" id="reset-btn" class="px-5 py-2.5 bg-zinc-200 text-zinc-800 text-sm font-semibold rounded-lg border border-zinc-300 hover:bg-zinc-300 transition">
+                Reset
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="bg-zinc-50 p-6 rounded-xl border border-zinc-200 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-zinc-900">Student Grade Report</h2>
+
+          <div id="empty-report" class="p-8 text-center border border-dashed border-zinc-300 rounded-lg text-sm text-zinc-500">
+            Hasil perhitungan nilai akan tampil di sini.
+          </div>
+
+          <div id="result-report" class="hidden space-y-4">
+            <div class="p-4 bg-zinc-200/70 border border-zinc-300 rounded-lg text-sm space-y-1">
+              <p><span class="text-zinc-600">Student Name:</span> <strong id="res-name" class="text-zinc-900">-</strong></p>
+              <p><span class="text-zinc-600">NIM:</span> <strong id="res-nim" class="text-zinc-900">-</strong></p>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-center border border-zinc-200 bg-white text-sm">
+                <thead class="bg-zinc-200/80 text-zinc-700">
+                  <tr>
+                    <th class="py-2.5 px-4 border-b border-zinc-200">Average Score</th>
+                    <th class="py-2.5 px-4 border-b border-zinc-200">Letter Grade</th>
+                    <th class="py-2.5 px-4 border-b border-zinc-200">Grade Point</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="font-bold text-lg">
+                    <td id="res-avg" class="py-3 px-4 text-zinc-800">0.00</td>
+                    <td id="res-letter" class="py-3 px-4 text-zinc-900">-</td>
+                    <td id="res-point" class="py-3 px-4 text-zinc-700">0.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="bg-zinc-50 p-6 rounded-xl border border-zinc-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-zinc-900">Calculation History</h2>
+          <button type="button" id="clear-history" class="text-xs font-semibold text-zinc-600 hover:text-red-600 hover:underline">
+            Clear History
+          </button>
+        </div>
+
+        <div id="history-container" class="space-y-2">
+          <p id="empty-history" class="text-sm text-zinc-500">Belum ada riwayat perhitungan.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-zinc-50 border-t border-zinc-200 py-6 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+      <p>&copy; 2026 James Smith Simbolon. Web pemrograman 1 Final Project.</p>
+      <div class="flex gap-4">
+        <a href="index.html" class="hover:text-zinc-900">Home</a>
+        <a href="about.html" class="hover:text-zinc-900">About</a>
+        <a href="portfolio.html" class="hover:text-zinc-900">Portfolio</a>
+        <a href="grade.html" class="hover:text-zinc-900">Grade</a>
+        <a href="registration.html" class="hover:text-zinc-900">Registration</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/grade.js"></script>
+</body>
+</html>
