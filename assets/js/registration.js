@@ -47,21 +47,20 @@ regForm.addEventListener("submit", function (event) {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
-  // 1. Validasi First Name (wajib, max 40 karakter)
   let errFirst = "";
   if (firstName === "") {
-    errFirst = "First Name is required.";
+    errFirst = "nama depan is required.";
   } else if (firstName.length > 40) {
-    errFirst = "First Name maximum 40 characters.";
+    errFirst = "nama depan maximum 40 characters.";
   }
   const validFirst = setError(firstNameInput, "err-first-name", errFirst);
 
-  // 2. Validasi Last Name (wajib, max 40 karakter)
+  // 2. Validasi nama belakang (wajib, max 40 karakter)
   let errLast = "";
   if (lastName === "") {
-    errLast = "Last Name is required.";
+    errLast = "nama belakang is required.";
   } else if (lastName.length > 40) {
-    errLast = "Last Name maximum 40 characters.";
+    errLast = "nama belakang maximum 40 characters.";
   }
   const validLast = setError(lastNameInput, "err-last-name", errLast);
 
@@ -76,14 +75,14 @@ regForm.addEventListener("submit", function (event) {
   }
   const validNim = setError(nimInput, "err-nim", errNim);
 
-  // 4. Validasi Phone Number (wajib, angka saja, max 15 digit)
+  // 4. Validasi nomor wa (wajib, angka saja, max 15 digit)
   let errPhone = "";
   if (phone === "") {
-    errPhone = "Phone Number is required.";
+    errPhone = "nomor wa is required.";
   } else if (!/^\d+$/.test(phone)) {
-    errPhone = "Phone Number must contain digits only.";
+    errPhone = "nomor wa must contain digits only.";
   } else if (phone.length > 15) {
-    errPhone = "Phone Number maximum 15 digits.";
+    errPhone = "nomor wa maximum 15 digits.";
   }
   const validPhone = setError(phoneInput, "err-phone", errPhone);
 
