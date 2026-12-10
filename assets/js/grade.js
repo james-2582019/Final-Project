@@ -21,64 +21,44 @@ const resPoint = document.getElementById("res-point");
 const historyContainer = document.getElementById("history-container");
 const emptyHistory = document.getElementById("empty-history");
 
-// Konversi nilai bulat ke standar UNAI
-function convertGradeUNAI(nilaiBulat) {
-  if (nilaiBulat >= 96 && nilaiBulat <= 100) {
-    return { letter: "A", point: "4.00" };
-  } else if (nilaiBulat >= 90 && nilaiBulat <= 95) {
-    return { letter: "A-", point: "3.67" };
-  } else if (nilaiBulat >= 86 && nilaiBulat <= 89) {
-    return { letter: "B+", point: "3.33" };
-  } else if (nilaiBulat >= 80 && nilaiBulat <= 85) {
-    return { letter: "B", point: "3.00" };
-  } else if (nilaiBulat >= 76 && nilaiBulat <= 79) {
-    return { letter: "B-", point: "2.67" };
-  } else if (nilaiBulat >= 70 && nilaiBulat <= 75) {
-    return { letter: "C+", point: "2.33" };
-  } else if (nilaiBulat >= 65 && nilaiBulat <= 69) {
-    return { letter: "C", point: "2.00" };
-  } else if (nilaiBulat >= 60 && nilaiBulat <= 64) {
-    return { letter: "C-", point: "1.67" };
-  } else if (nilaiBulat >= 55 && nilaiBulat <= 59) {
-    return { letter: "D+", point: "1.33" };
-  } else if (nilaiBulat >= 50 && nilaiBulat <= 54) {
-    return { letter: "D", point: "1.00" };
-  } else {
-    return { letter: "F", point: "0.00" };
-  }
+function convertGradeUNAI(n) {
+  if (n >= 96) return { letter: "A", point: "4.00" };
+  if (n >= 90) return { letter: "A-", point: "3.67" };
+  if (n >= 86) return { letter: "B+", point: "3.33" };
+  if (n >= 80) return { letter: "B", point: "3.00" };
+  if (n >= 76) return { letter: "B-", point: "2.67" };
+  if (n >= 70) return { letter: "C+", point: "2.33" };
+  if (n >= 65) return { letter: "C", point: "2.00" };
+  if (n >= 60) return { letter: "C-", point: "1.67" };
+  if (n >= 55) return { letter: "D+", point: "1.33" };
+  if (n >= 50) return { letter: "D", point: "1.00" };
+  return { letter: "F", point: "0.00" };
 }
 
 function showMessage(text, isError) {
   alertBox.textContent = text;
-  alertBox.classList.remove("hidden", "bg-red-100", "text-red-700", "border-red-300", "bg-green-100", "text-green-700", "border-green-300");
-
-  if (isError) {
-    alertBox.classList.add("bg-red-100", "text-red-700", "border-red-300");
-  } else {
-    alertBox.classList.add("bg-green-100", "text-green-700", "border-green-300");
-  }
+  alertBox.className = isError
+    ? "p-4 rounded-lg border text-sm font-medium bg-red-100 text-red-700 border-red-300"
+    : "p-4 rounded-lg border text-sm font-medium bg-green-100 text-green-700 border-green-300";
 }
 
 function isValidScore(val) {
-  if (val.trim() === "") return false;
   const num = Number(val);
-  if (isNaN(num) || num < 0 || num > 100) return false;
-  return true;
+  return val.trim() !== "" && !isNaN(num) && num >= 0 && num <= 100;
 }
 
 function addHistory(nama, nim, avg, letter, point) {
-  if (emptyHistory) {
-    emptyHistory.classList.add("hidden");
-  }
+  if (emptyHistory) emptyHistory.classList.add("hidden");
 
   const row = document.createElement("div");
-  row.className = "flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-gray-200 rounded-lg bg-gray-50 gap-2";
+  row.className = "flex flex-col sm:flex-row sm:items-center justify-between p-4 border border-zinc-200 rounded-lg bg-zinc-100/70 gap-2";
 
-  const info = document.createElement("div");
-  info.innerHTML = "<p class='font-semibold text-gray-800'>" + nama + " <span class='text-sm font-normal text-gray-500'>(" + nim + ")</span></p>";
+  const info = document.createElement("p");
+  info.className = "font-semibold text-zinc-800";
+  info.textContent = nama + " (" + nim + ")";
 
-  const scoreInfo = document.createElement("div");
-  scoreInfo.className = "text-sm font-medium text-gray-700";
+  const scoreInfo = document.createElement("p");
+  scoreInfo.className = "text-sm font-medium text-zinc-700";
   scoreInfo.textContent = "Average: " + avg + " | Grade: " + letter + " (" + point + ")";
 
   row.appendChild(info);
@@ -114,8 +94,7 @@ gradeForm.addEventListener("submit", function (event) {
 
   const average = (Number(s1) + Number(s2) + Number(s3)) / 3;
   const averageTwoDecimals = average.toFixed(2);
-  const roundedAverage = Math.round(average);
-  const hasil = convertGradeUNAI(roundedAverage);
+  const hasil = convertGradeUNAI(Math.round(average));
 
   resName.textContent = nama;
   resNim.textContent = nim;
